@@ -1,0 +1,17 @@
+# Jenkins
+jenkins_home/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+linkding-src/
+
+# Relatórios gerados (ficam como artefactos no Jenkins, não no Git)
+reports/*.json
+reports/*.html
+reports/*.xml
+
+# Sistema
+.DS_Store
+*.log
