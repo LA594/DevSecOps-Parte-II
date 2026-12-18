@@ -34,7 +34,7 @@ pipeline {
        // sh 'ls -la linkding-src/requirements/ || true'
     //        }
  //       }
-   // }
+   }
 
     post{
         always{
