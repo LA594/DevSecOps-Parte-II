@@ -33,11 +33,37 @@ pipeline {
             }
         }
 
+        stage ('Secret leaks::Gitleaks'){
+            steps {
+                sh 'gitlekas detect --source=. --report-format=json --report-path=reports/gitleaks.json || true'
+            }
+        }
+
+        stage('Trivy'){
+            steps{
+                sh 'trivy fs --format json --output reports/trivy-fs.json linkding-src || true'
+            }
+        }
+
+        stage ('Security Gate'){
+            steps{
+                sh 'bash scripts/security-gate.sh'
+            }
+        }
+
    }
 
     post{
         always{
-            archiveArtifacts artifacts: 'reports/*.json', allowEmptyArchive:true
+            archiveArtifacts artifacts: 'reports/*.json, reports/*.txt', allowEmptyArchive:true
+        }
+
+        success {
+            echo 'A pipeline passou, sem erros pelo Security Gate'
+        }
+
+        failure {
+            echo 'A pipeline falhou. Se for preciso vê os relatórios que estão nos "Artifacts"'
         }
     }
 
