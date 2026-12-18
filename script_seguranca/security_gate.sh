@@ -7,10 +7,10 @@ echo="Security Gate"
 
 # Gitleaks
 
-if [-f reports/gitleaks.json]; then
+if [ -f reports/gitleaks.json ]; then
     COUNT=$(jq 'length' reports/gitleak.json 2>/dev/null || echo 0)
     echo "[Gitleaks] $COUNT segredos"
-    if ["$COUNT" -gt 0]; then
+    if [ "$COUNT" -gt 0 ]; then
         echo "Erro: foram encontrados secret leaks no repositório"
         FAIL=1
     fi 
@@ -18,10 +18,10 @@ fi
 
 # Bandit
 
-if [-f reports/bandit.json]; then
+if [ -f reports/bandit.json ]; then
     HIGH=$(jq '[.results[] | select(.issue_severity=="HIGH" or .issue_severity=="CRITICAL")] | length' reports/bandit.json 2>/dev/null | echo 0)
     echo "[Bandit] $HIGH findings HIGH/CRITICAL"
-    if ["$HIGH" -gt 0]; then
+    if [ "$HIGH" -gt 0 ]; then
         echo "Erro: vulnerabilidades de categria HIGH ou CRITICAL na SAST"
         FAIL=1
     fi 
@@ -29,7 +29,7 @@ fi
 
 # SCA
 
-if [-f reports/pip-audit.json]; then 
+if [ -f reports/pip-audit.json ]; then 
     ACCEPTED= "PYSEC-2026-4320,\
 PYSEC-2026-3717,PYSEC-2026-4035,GHSA-2f9m-qhxg-w5v5,GHSA-cc89-hg86-h2hx,\
 GHSA-gmp6-3w93-2w6x,GHSA-c7wh-8726-4mmj,GHSA-hp5x-9rj6-742r,GHSA-2q44-jvmf-fqjp,\
@@ -55,17 +55,17 @@ fi
 
 # Trivy
 
-if [-f reports/trivy-fs.json]; then
+if [ -f reports/trivy-fs.json ]; then
     CRITICO=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL")] | length' reports/trivy-fs.json 2>/dev/null || echo 0)
     echo "[Trivy] $CRITICO CRITICAL"
-    if ["$CRITICO" -gt 0]; then
+    if [ "$CRITICO" -gt 0 ]; then
         echo "Erro: foram encontradas vulnerabilidades classificadas como "CRITICAL" no filesystem"
         FAIL=1
     fi
 fi
 
 echo "Security Gate"
-if ["$FAIL" -eq 1]; then
+if [ "$FAIL" -eq 1 ]; then
     echo "RESULTADO:FALHOU"
     exit 1
 fi
