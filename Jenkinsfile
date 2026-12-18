@@ -2,20 +2,37 @@ pipeline {
     agent any
 
     stages {
-        stage("Hello world") {
+        stage('Checkout') {
             steps {
-                echo 'Pipeline DevSecOps — linkding v1.46.2'
-                sh 'echo "Bandit: $(bandit --version)"'
-                sh 'echo "Gitleaks: $(gitleaks version)"'
-                sh 'echo "Trivy: $(trivy --version)"'
-                sh 'echo "pip-audit: $(pip-audit --version)"'
-                sh 'echo "docker.io: $(docker --version)"'
+                echo 'Aqui vamos buscar o código OG do linkding'
+                sh 'git clone --depth 1 --branch v1.46.2 https://github.com/sissbruecker/linkding.git linkding-src || true'
+            }
+        }
+
+        stage ('Criar o ambiente'){
+            steps {
+                sh 'mkdir -p reports'
+                sh 'python3 -m venv venv || true'
+                sh '. venv/bin/activate && pip install -r linkding-src/requirenments.txt || true'
+            }
+        }
+
+        satge ('SAST::BAndit'){
+            steps {
+                sh '''. venv/bin/activate || true
+                bandit -r linkding-src \
+                    -f json \
+                    -o reports/bandit.json \
+                    --exit-zero || true'''
+
             }
         }
     }
-    post {
-        always {
-            echo 'O Pipeline terminou!!'
+
+    post{
+        always{
+            archiveArtifacts artifacts: 'reports/*.json', allowEmptyArchive:true
         }
     }
+
 }
