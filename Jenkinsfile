@@ -25,6 +25,14 @@ pipeline {
 
             }
         }
+
+        //temporário para verificar
+        stage('Verificar estrutura') {
+            steps {
+        sh 'ls -la linkding-src/'
+        sh 'ls -la linkding-src/requirements/ || true'
+            }
+        }
     }
 
     post{
