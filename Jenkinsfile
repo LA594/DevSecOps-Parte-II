@@ -4,8 +4,9 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Aqui vamos buscar o código OG do linkding'
-                sh 'git clone --depth 1 --branch v1.46.2 https://github.com/sissbruecker/linkding.git linkding-src || true'
+                echo 'Aqui vamos buscar o código OG do linkding' //tivemos de apagar o repositório por causa do build anterior que já o tinha criado
+                sh 'rm -rf linkding-src'
+                sh 'git -c advice.detachedHead=false clone --depth 1 --branch v1.46.2 https://github.com/sissbruecker/linkding.git linkding-src'
             }
         }
 
@@ -20,10 +21,7 @@ pipeline {
         stage ('SAST::BAndit'){
             steps {
                 sh '''. venv/bin/activate || true
-                bandit -r linkding-src \
-                    -f json \
-                    -o reports/bandit.json \
-                    --exit-zero || true'''
+                bandit -r linkding-src -f json -o reports/bandit.json --exit-zero'''
 
             }
         }
