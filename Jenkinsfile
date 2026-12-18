@@ -17,7 +17,7 @@ pipeline {
             }
         }
 
-        satge ('SAST::BAndit'){
+        stage ('SAST::BAndit'){
             steps {
                 sh '''. venv/bin/activate || true
                 bandit -r linkding-src \
