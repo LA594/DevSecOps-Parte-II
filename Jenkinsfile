@@ -13,7 +13,7 @@ pipeline {
             steps {
                 sh 'mkdir -p reports'
                 sh 'python3 -m venv venv || true'
-                sh '. venv/bin/activate && pip install -r linkding-src/requirenments.txt || true'
+                sh '. venv/bin/activate && pip install -r linkding-src/requirements.txt || true'
             }
         }
 
