@@ -35,7 +35,7 @@ pipeline {
 
         stage ('Secret leaks::Gitleaks'){
             steps {
-                sh 'gitlekas detect --source=. --report-format=json --report-path=reports/gitleaks.json || true'
+                sh 'gitleaks detect --source=. --report-format=json --report-path=reports/gitleaks.json || true'
             }
         }
 
@@ -47,7 +47,7 @@ pipeline {
 
         stage ('Security Gate'){
             steps{
-                sh 'bash scripts/security-gate.sh'
+                sh 'bash script_seguranca/security-gate.sh'
             }
         }
 
