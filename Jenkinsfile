@@ -13,9 +13,7 @@ pipeline {
         stage ('Criar o ambiente'){
             steps {
                 sh 'mkdir -p reports'
-                sh 'python3 -m venv venv || true'
-                //vou tirar esta linha para corrigir o erro do linkding-src não existir
-               // sh '. venv/bin/activate && pip install -r linkding-src/requirements.txt || true'
+                sh 'python3 -m venv venv'
             }
         }
 
@@ -27,13 +25,14 @@ pipeline {
             }
         }
 
-        //temporário para verificar
-       // stage('Verificar estrutura') {
-         //   steps {
-     //   sh 'ls -la linkding-src/'
-       // sh 'ls -la linkding-src/requirements/ || true'
-    //        }
- //       }
+        stage ('SCA::Instalar'){
+            steps{
+                sh '''. venv/bin/activate
+                uv export --directory linkding-src --format requirements.txt --no-hashes --no-emit-project > reports/requirements-linkding.txt || true
+                pip-audit -r reports/requirements-linkding.txt --format json --output reports/pip-audit.json || true'''
+            }
+        }
+
    }
 
     post{
