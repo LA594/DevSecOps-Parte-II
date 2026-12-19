@@ -28,20 +28,24 @@ pipeline {
         stage ('SCA::Instalar'){
             steps{
                 sh '''. venv/bin/activate
-                uv export --directory linkding-src --format requirements.txt --no-hashes --no-emit-project > reports/requirements-linkding.txt || true
-                pip-audit -r reports/requirements-linkding.txt --format json --output reports/pip-audit.json || true'''
+                uv export --directory linkding-src --format requirements.txt --no-hashes --no-emit-project > reports/requirements-linkding.txt
+                pip-audit -r reports/requirements-linkding.txt --format json --output reports/pip-audit.json || true
+                if [ ! -s reports/pip-audit.json ]; then
+                echo "ERRO: ainda não há relatório pip-audit.json"
+                exit 1
+                fi'''
             }
         }
 
         stage ('Secret leaks::Gitleaks'){
             steps {
-                sh 'gitleaks detect --source=linkding-src --no-git --config=configurar/gitleaks.toml --report-format=json --report-path=reports/gitleaks.json || true'
+                sh 'gitleaks detect --source=linkding-src --no-git --config=configurar/gitleaks.toml --report-format=json --report-path=reports/gitleaks.json --exit-zero'
             }
         }
 
         stage('Trivy'){
             steps{
-                sh 'trivy fs --format json --output reports/trivy-fs.json linkding-src || true'
+                sh 'trivy fs --format json --output reports/trivy-fs.json --exit-zero linkding-src'
             }
         }
 
@@ -54,8 +58,10 @@ pipeline {
         stage ('Realização de testes'){
             steps {
                 sh '''. venv/bin/activate
-                pip install pytest pytest-django || true
-                cd linkding-src && pytest --tb=short -q || true'''
+                pip install -r reports/requirements-linkding.txt
+                pip install pytest pytest-django 
+                cd linkding-src
+                pytest --tb=short -q --junitxml=../reports/junit.xml'''
             }
         }
 
@@ -64,6 +70,7 @@ pipeline {
     post{
         always{
             archiveArtifacts artifacts: 'reports/*.json, reports/*.txt', allowEmptyArchive:true
+            junit testResults: 'reports/junit.xml', allowEmptyResults:true
         }
 
         success {
