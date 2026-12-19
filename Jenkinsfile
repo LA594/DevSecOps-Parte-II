@@ -58,6 +58,7 @@ pipeline {
         stage ('Realização de testes'){
             steps {
                 sh '''. venv/bin/activate
+                mkdir -p linkding-src/data
                 pip install -r reports/requirements-linkding.txt
                 pip install pytest pytest-django 
                 cd linkding-src
