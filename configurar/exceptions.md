@@ -21,7 +21,7 @@ As 48 vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem 
 ### certifi 2025.11.12 (1)
 - PYSEC-2026-4320 — fix: 2026.10.18+
 
-### django 6.0.7 (18)
+### django 6.0.7 (19)
 - PYSEC-2026-3717 — fix: 5.2.17, 6.0.8
 - PYSEC-2026-4035 — fix: 5.2.17, 6.0.8
 - GHSA-2f9m-qhxg-w5v5 — fix: 5.2.17, 6.0.8, 6.1
@@ -40,6 +40,7 @@ As 48 vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem 
 - GHSA-rpcg-ffqj-qpjw — fix: 5.2.19, 6.0.10, 6.1.3
 - GHSA-76g2-x83x-73r7 — fix: 5.2.18, 6.0.9, 6.1.2
 - GHSA-7cqx-w4gp-37v7 — fix: 5.2.18, 6.0.9, 6.1.2
+- GHSA-8rmj-xgq5-w9qm — fix: (ver descrição)
 
 ### djangorestframework 3.16.1 (5)
 - PYSEC-2026-3827 — fix: 3.17.2
