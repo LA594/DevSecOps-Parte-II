@@ -62,7 +62,7 @@ pipeline {
                 pip install -r reports/requirements-linkding.txt
                 pip install pytest pytest-django 
                 cd linkding-src
-                pytest --tb=short -q --junitxml=../reports/junit.xml'''
+                pytest -n 4 --tb=short -q --junitxml=../reports/junit.xml'''
             }
         }
 
