@@ -11,6 +11,7 @@ linkding-src/
 reports/*.json
 reports/*.html
 reports/*.xml
+reports/*.txt
 
 # Sistema
 .DS_Store

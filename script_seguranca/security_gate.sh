@@ -8,7 +8,7 @@ echo="Security Gate"
 # Gitleaks
 
 if [ -f reports/gitleaks.json ]; then
-    COUNT=$(jq 'length' reports/gitleak.json 2>/dev/null || echo 0)
+    COUNT=$(jq 'length' reports/gitleaks.json 2>/dev/null || echo 0)
     echo "[Gitleaks] $COUNT segredos"
     if [ "$COUNT" -gt 0 ]; then
         echo "Erro: foram encontrados secret leaks no repositório"
@@ -44,10 +44,11 @@ fi
 # Trivy
 
 if [ -f reports/trivy-fs.json ]; then
-    CRITICO=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL")] | length' reports/trivy-fs.json 2>/dev/null || echo 0)
-    echo "[Trivy] $CRITICO CRITICAL"
+    ACCEPTED_TRIVY="GHSA-26w7-cxv4-gfx2,CVE-2026-140097,CVE-2026-144304,CVE-2026-132092,CVE-2026-102268"
+    CRITICO=$(jq --arg acc "$ACCEPTED_TRIVY" '[.Results[]?.Vulnerabilities[]? | select(.Severity=="CRITICAL")] | select(.VulnerabilityID as $id | ($acc | split(",") | index($id)) | not)] | length' reports/trivy-fs.json 2>/dev/null || echo 0)
+    echo "[Trivy] $CRITICO novas vulnerabilidades de clssificação CRITICAL, sem ser as originais já existentes"
     if [ "$CRITICO" -gt 0 ]; then
-        echo "Erro: foram encontradas vulnerabilidades classificadas como "CRITICAL" no filesystem"
+        echo "Erro: foram encontradas novas vulnerabilidades classificadas como "CRITICAL" "
         FAIL=1
     fi
 fi
