@@ -39,13 +39,13 @@ pipeline {
 
         stage ('Secret leaks::Gitleaks'){
             steps {
-                sh 'gitleaks detect --source=linkding-src --no-git --config=configurar/gitleaks.toml --report-format=json --report-path=reports/gitleaks.json --exit-zero'
+                sh 'gitleaks detect --source=linkding-src --no-git --config=configurar/gitleaks.toml --report-format=json --report-path=reports/gitleaks.json --exit-code 0'
             }
         }
 
         stage('Trivy'){
             steps{
-                sh 'trivy fs --format json --output reports/trivy-fs.json --exit-zero linkding-src'
+                sh 'trivy fs --format json --output reports/trivy-fs.json --exit-code 0 linkding-src'
             }
         }
 
