@@ -47,7 +47,7 @@ pipeline {
 
         stage ('Security Gate'){
             steps{
-                sh 'bash script_seguranca/security_gate.sh'
+                sh 'bash scripts_seguranca/security_gate.sh'
             }
         }
 
