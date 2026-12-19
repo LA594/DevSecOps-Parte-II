@@ -51,6 +51,14 @@ pipeline {
             }
         }
 
+        stage ('Realização de testes'){
+            steps {
+                sh '''. venv/bin/activate
+                pip install pytest pytest-django || true
+                cd linkding-src && pytest --tb=short -q || true'''
+            }
+        }
+
    }
 
     post{
