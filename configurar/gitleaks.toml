@@ -1,0 +1,9 @@
+title= "linkding DevSecOps -- Gitleaks configurar"
+
+[allowlist]
+description="São os falsos positivos que são sempre encontrados no build. 
+Estes são as credenciasis placeholder no ambiente authelia-OIDC do linkding.
+Como estes são sempre clonados cada vez que fazemos build, tornou-se obrigatório adicionar este ficheiro!!"
+
+#Ignorar tudo o que está dentro desta pasta do linkding não haver falsos positivos
+paths=[ '''.*scripts/test-environments/.*''']

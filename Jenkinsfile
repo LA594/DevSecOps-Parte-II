@@ -35,7 +35,7 @@ pipeline {
 
         stage ('Secret leaks::Gitleaks'){
             steps {
-                sh 'gitleaks detect --source=linkding-src --no-git --report-format=json --report-path=reports/gitleaks.json || true'
+                sh 'gitleaks detect --source=linkding-src --no-git --config=configurar/gitleaks.toml --report-format=json --report-path=reports/gitleaks.json || true'
             }
         }
 
