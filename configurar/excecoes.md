@@ -80,7 +80,7 @@ As vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem de 
 A vuln `PYSEC-2026-4146` é a única  vulnerabilidade que não tem fix disponível
 (`fix_versions: []`).
 
-Esta vulnerabilidade é a existe porque `jwt.decode(..., options={"verify_signature": False})` é chamado.
+Esta vulnerabilidade existe quando `jwt.decode(..., options={"verify_signature": False})` é chamado.
 Aqui o PyJWT altera o dicionário `options` in-place, adicionando `verify_exp=False`,
 `verify_nbf=False`, etc. Se o mesmo dicionário for reutilizado numa chamada
 posterior com `verify_signature=True`, essas flags desligadas persistem e as
