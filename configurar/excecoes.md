@@ -2,7 +2,7 @@
 
 ## Justificação
 
-As vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem de vulnerabilidades o Security Gate (`scripts/security-gate.sh`) é utilizado para distinguir vulnerabilidades conhecidas de vulnerabilidades novas.
+As vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem de vulnerabilidades o Security Gate (`regras_seguranca/security-gate.sh`) é utilizado para distinguir vulnerabilidades conhecidas de vulnerabilidades novas.
 
 ## Lista de exceções
 
