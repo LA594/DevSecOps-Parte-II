@@ -309,9 +309,9 @@ Os relatórios **não** são versionados no Git (estão no `.gitignore`). São g
 
 **Grupo H**
 
-- Diogo Lameiras, nº 130963
-- Luís Abreu, nº 130962
-- Gonçalo Ferreira Rodrigues, nº 130984
+- Diogo Lameiras, nº 130963,
+- Luís Abreu, nº 130962,
+- Gonçalo Ferreira Rodrigues, nº 130984,
 - Gabriel Martins, nº 130983
 
 **UC:** Segurança de Software e Aplicacional
