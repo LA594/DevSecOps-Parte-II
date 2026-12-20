@@ -51,7 +51,7 @@ pipeline {
 
         stage ('Security Gate'){
             steps{
-                sh 'bash scripts_seguranca/security_gate.sh'
+                sh 'bash regras_seguranca/security_gate.sh'
             }
         }
 
@@ -70,7 +70,7 @@ pipeline {
 
     post{
         always{
-            archiveArtifacts artifacts: 'reports/*.json, reports/*.txt', allowEmptyArchive:true
+            archiveArtifacts artifacts: 'reports/*.json, reports/*.txt, reports/*.xml', allowEmptyArchive:true
             junit testResults: 'reports/junit.xml', allowEmptyResults:true
         }
 

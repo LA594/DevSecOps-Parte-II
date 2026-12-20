@@ -1,22 +1,10 @@
-
-
-
-
-
-## TER CUIDADO E REVER ESTA PARTE DO EXECPTIONS.MD SOBRE A EXPLICAÇÃO DE NÃO HAVER FIZ NUMA DAS VULNERABILIDADES
-
-
-
-
-
-
-# Exceções para o Security Gates — pip-audit
+# Exceções para o Security Gates -- pip-audit
 
 ## Justificação
 
-As 48 vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem de vulnerabilidades o Security Gate (`scripts/security-gate.sh`) é utilizado para distinguir vulnerabilidades conhecidas de vulnerabilidades novas.
+As vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem de vulnerabilidades o Security Gate (`scripts/security-gate.sh`) é utilizado para distinguir vulnerabilidades conhecidas de vulnerabilidades novas.
 
-## Lista de exceções (48 vulnerabilidadess em 6 packages)
+## Lista de exceções
 
 ### certifi 2025.11.12 (1)
 - PYSEC-2026-4320 -- fix: 2026.10.18+
@@ -79,7 +67,7 @@ As 48 vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem 
 - GHSA-7g44-g9rc-x53w
 - GHSA-6655-6qjp-jx7x
 
-## Trivy 5 CRITICAL aceites
+## Trivy 5 CRITICAL 
 - GHSA-26w7-cxv4-gfx2 -- astro 7.1.6 (docs): 7.2.8 
 - CVE-2026-140097 -- vite 8.2.0 (docs): 8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6 
 - CVE-2026-144304 -- certifi 2025.11.12: 2026.10.18 
@@ -87,12 +75,23 @@ As 48 vulnerabilidades abaixo são conhecidas e documentadas. Com esta listagem 
 - CVE-2026-102268 -- pyjwt 2.13.0: 2.14.0 
 
 
-## Nota sobre PYSEC-2026-4146
-A vuln `PYSEC-2026-4146` (pyjwt — `options` dict mutation) não tem fix disponível.
-É aceite como exceção porque:
-- Requer que a aplicação reutilize o mesmo `options` dict mutável entre chamadas
-  com `verify_signature=False` e depois `verify_signature=True`.
-- O linkding não usa PyJWT diretamente com `options` mutável (usa OIDC via
-  `mozilla-django-oidc`, que constrói o dict por chamada).
-- Impacto condicional — documentado no relatório (Parte I, Secção 3.1).
+## Fix em PYSEC-2026-4146 (pyjwt)
+
+A vuln `PYSEC-2026-4146` é a única  vulnerabilidade que não tem fix disponível
+(`fix_versions: []`).
+
+Esta vulnerabilidade é a existe porque `jwt.decode(..., options={"verify_signature": False})` é chamado.
+Aqui o PyJWT altera o dicionário `options` in-place, adicionando `verify_exp=False`,
+`verify_nbf=False`, etc. Se o mesmo dicionário for reutilizado numa chamada
+posterior com `verify_signature=True`, essas flags desligadas persistem e as
+verificações de expiração/audiência são silenciosamente ignoradas.
+
+Para haver a exploração de vulnerabilidades, o código da aplicação tem de reutilizar o
+mesmo `options` dict mutável entre duas chamadas com intenções diferentes.
+
+Este padrão não é utilizado no linkding, já que, este não chama `jwt.decode`
+diretamente. A autenticação OIDC é delegada ao `mozilla-django-oidc`, que
+constrói um dicionário `options` novo por chamada, fazendo desta maneira, com que o padrão de reutilização
+não aconteça.
+
 
